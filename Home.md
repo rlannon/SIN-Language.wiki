@@ -1,0 +1,1 @@
+Welcome to the SIN-Language wiki! This will serve as a reference both to the SIN language and to the code for its Lexer, Parser, and Interpreter.
