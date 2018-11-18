@@ -2,10 +2,19 @@ Welcome to the SIN-Language wiki! This will serve as a reference both to the SIN
 
 # The Language
 
-SIN is a C-style language, deriving its features from C, C++, and Python, including inspirations from assembly language. Here are a few of the features of the language:
+SIN is a C-style language, deriving its features from C, C++, and Python, including inspirations from assembly language. Here are a few of the features of the language, _not all of which have been implemented_:
 * Imperative, procedural language
 * No main function (like Python)
 * Type safety (like C/C++) _without_ implicit conversions
 * Use of keywords
+* Pointers
+* `raw` data type, allowing for functionality similar to C++'s `reinterpret_cast` as well as an easy way to manipulate binary data
 
 # The Interpreter
+
+The interpreter is comprised of three elements:
+1. the [lexer](Lexer), implemented in the `Lexer` class, which takes an ASCII-encoded text file and creates a list of tokens from it;
+2. the [parser](Parser), implemented in the `Parser` class (and using the `Statement` and `Expression` classes), which constructs an abstract syntax tree (AST, also called a parse tree) from the tokens list;
+3. the [interpreter](Interpreter), which evaluates expressions and executes the statements in the program.
+
+Each of these will be evaluated in their own wiki pages.
