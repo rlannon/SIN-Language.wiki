@@ -2,8 +2,6 @@
 
 SIN is a C-style language, taking certain features from C and other C-style languages like Java and Python as well as new ones, combining them into a simple imperative programming language. SIN will continue to grow in complexity as features are added to it.
 
-As a sidenote, the name of the language is Spanish for "nothing"; this is because if someone asked you "what are the practical uses for SIN?", you would say "nothing".
-
 # The "Hello, world!" Program
 
 A "Hello, world!" program in SIN is very simple:
