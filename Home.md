@@ -8,7 +8,7 @@ SIN is a C-style language, deriving its features from C, C++, and Python, includ
 * Type safety (like C/C++) _without_ implicit conversions
 * Use of keywords
 * Pointers
-** Multiple-reference pointers, which allow for somewhat of a generic type
+* * Multiple-reference pointers, which allow for somewhat of a generic type
 * `raw` data type, allowing for functionality similar to C++'s `reinterpret_cast` as well as an easy way to manipulate binary data
 
 # The Interpreter
