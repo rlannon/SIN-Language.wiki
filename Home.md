@@ -2,6 +2,8 @@ Welcome to the SIN-Language wiki! This will serve as a reference both to the SIN
 
 # The Language
 
+## Features
+
 SIN is a C-style language, deriving its features from C, C++, and Python, including inspirations from assembly language. Here are a few of the features of the language, _not all of which have been implemented_:
 * Imperative, procedural language
 * No main function (like Python)
@@ -10,6 +12,10 @@ SIN is a C-style language, deriving its features from C, C++, and Python, includ
 * Pointers
 * * Multiple-reference pointers, which allow for somewhat of a generic type
 * `raw` data type, allowing for functionality similar to C++'s `reinterpret_cast` as well as an easy way to manipulate binary data
+
+## Interpreted vs Compiled
+
+Using this repo, you may both interpret SIN (using a program that executes each statement individually) or compile it into machine language for a virtual machine (more how like Java operates).
 
 # The Interpreter
 
