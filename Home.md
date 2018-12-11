@@ -22,4 +22,4 @@ Each of these will be evaluated in their own wiki pages.
 
 # The Compiler
 
-The compiler is still a work in progress, but uses the [SINVM class](SINVM), which implements a virtual machine that can run SIN Bytecode / compiled SIN.
+The compiler is still a work in progress, but uses the [SINVM class](SINVM), which implements a virtual machine that can run SIN Bytecode / compiled SIN. The VM can either run using [.sina](SINASM) files or [.sinc/.sml](Compiled-SIN) files.
