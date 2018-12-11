@@ -23,3 +23,10 @@ Each of these will be evaluated in their own wiki pages.
 # The Compiler
 
 The compiler is still a work in progress, but uses the [SINVM class](SINVM), which implements a virtual machine that can run SIN Bytecode / compiled SIN. The VM can either run using [.sina](SINASM) files or [.sinc/.sml](Compiled-SIN) files.
+
+The compiler works in 5 stages:
+1. Like in Interpreted SIN, the `Lexer` creates a list of lexemes from an ASCII-encoded `.sin` file.
+2. The `Parser` then constructs an AST based on the lexemes present.
+3. The `Compiler` then creates an assembly language file based on the AST produced by the parser.
+4. The `Assembler` converts the assembly instructions into a series of binary instructions in the VM's machine language.
+5. The binary instructions are executed by the VM.
