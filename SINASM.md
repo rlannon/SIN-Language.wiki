@@ -1,0 +1,1 @@
+SINASM is the assembly language for the SIN Virtual Machine. It is to be produced by the SIN Compiler from an abstract syntax tree (AST). This page will serve as a reference to the assembly language; more detailed information on the function of the virtual machine can be found on the SIN VM page.
