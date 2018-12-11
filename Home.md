@@ -19,3 +19,7 @@ The interpreter is comprised of three elements:
 3. the [interpreter](Interpreter), which evaluates expressions and executes the statements in the program.
 
 Each of these will be evaluated in their own wiki pages.
+
+# The Compiler
+
+The compiler is still a work in progress, but uses the [SINVM class](SINVM), which implements a virtual machine that can run SIN Bytecode / compiled SIN.
