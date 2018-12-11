@@ -12,12 +12,11 @@ There are 7 token types recognized by the lexer:
 1. Keyword (`kwd`)
 2. Operator (`op_char`)
 3. Punctuation (`punc`)
-4. String (`str`)
-5. Integer (`int`)
-6. Floating-point decimal (`float`)
-7. Identifier (`ident`)
-
-Note that a new type, _bool_, should be added.
+4. String literal (`str`)
+5. Integer literal (`int`)
+6. Floating-point decimal literal (`float`)
+7. Boolean literal (`bool`)
+8. Identifier (`ident`)
 
 ## Values
 
