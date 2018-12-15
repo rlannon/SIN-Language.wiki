@@ -52,7 +52,7 @@ The entry function for the Lexer is `read_next()`; it returns a tuple containing
 
 The Lexer class contains a number of utility functions, some often used as predicate functions.
 
-## `tuple<string, string> read_next()`
+### `tuple<string, string> read_next()`
 The function will first use the `read_while` function to ignore any whitespace; upon hitting a non-whitespace character (anything but the space, the tab, and the newline characters), it will use `peek()` to see what that character is. Provided it isn't `EOF` (in which case it will exit), it will make a decision about what to do based on what the character is.
 
 If the next character is "#", it signals to the Lexer to skip everything after it *through the next newline character (\n)*. As long as it continues to read commented lines, it will skip over them.
