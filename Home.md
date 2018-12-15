@@ -23,7 +23,7 @@ Using this repo, you may both interpret SIN (using a program that executes each 
 The interpreter is comprised of three elements:
 1. the [lexer](Lexer), implemented in the `Lexer` class, which takes an ASCII-encoded text file and creates a list of tokens from it;
 2. the [parser](Parser), implemented in the `Parser` class (and using the `Statement` and `Expression` classes), which constructs an abstract syntax tree (AST, also called a parse tree) from the tokens list;
-3. the [interpreter](Interpreter), which takes a statement from the AST one at a time and evaluates it.
+3. the [interpreter](Interpreter), which takes a `Statement` object from the AST one at a time and evaluates it.
 
 Each of these will be evaluated in their own wiki pages.
 
