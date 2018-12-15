@@ -52,6 +52,30 @@ The entry function for the Lexer is `read_next()`; it returns a tuple containing
 
 The Lexer class contains a number of utility functions, some often used as predicate functions.
 
+### File Utilities
+
+There are 3 file utility functions:
+* `bool eof()` - Tests whether there are any more characters left in the file by peeking at the next character and checking if it is `EOF`. This allows the Lexer to check end of file more safely than using `ios::eof()`
+* `char peek()` - As long as `EOF` has not been reached, returns the next character in the file without advancing the position. More or less equivalent to `istream::eof()`, the difference being it checks for `EOF` before returning the character.
+* `char next()` - As long as `EOF` has not been reached, returns the next character in the file and advances the position by one character. Similar to `istream::get()`, but checks for `EOF` before advancing.
+
+
+### Character Tests
+There are also a number of static functions to test whether a character is of a particular type. They all rely on the function
+ `bool match_character(char ch, string expression)`
+that will use the regular expression *expression* to try and match the character *ch*. The calls to these functions are used in conjunction with `static const string` expressions to match against the various types of characters in the lexer. These are the particularly long or complicated expressions that are used often enough to warrant their own const string expressions. These are:
+* `punc_exp` - a regular expression to test for our punctuation characters
+* `op_exp` - a regular expression to test for operator characters
+* `id_exp` - a regular expression to test for valid id characters
+* `bool_exp` - a regular expression to test for Boolean literals
+The character tests are straightforward; they use `match_character` and the appropriate expression to test whether the character passed into the function is a match (according to the name of the function -- `is_whitespace` tests for whitespace, etc.).
+
+### `void read_while(bool (*predicate)(char))`
+This function will continue to skip through characters in the file so long as the predicate function returns `true`. For example,
+
+`read_while(&is_whitespace)`
+will continue to skip characters so long as `is_whitespace` returns `true` (so it will skip all spaces, tabs, and newline characters).
+
 ### `tuple<string, string> read_next()`
 The function will first use the `read_while` function to ignore any whitespace; upon hitting a non-whitespace character (anything but the space, the tab, and the newline characters), it will use `peek()` to see what that character is. Provided it isn't `EOF` (in which case it will exit), it will make a decision about what to do based on what the character is.
 
