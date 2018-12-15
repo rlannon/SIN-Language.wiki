@@ -35,6 +35,8 @@ There is a list of reserved words in SIN for keywords that are used by the progr
 * int
 * let
 * or
+* ptr
+* raw
 * return
 * string
 * void
