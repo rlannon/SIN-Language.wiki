@@ -26,6 +26,12 @@ The X and Y registers are index registers allowing for memory address indexing, 
 #### STATUS
 The STATUS register contains a number of flags to indicate the state of the processor or something about the results of the previous instruction. Its most common uses are in branching operations and signed arithmetic.
 
+#### SP
+The stack pointer (abbreviated SP) points to the next byte to which information will be written in the VM's stack. Whenever something is pushed to the stack, it is incremented; whenever something is popped, it is decremented.
+
+#### PC
+The program counter (abbreviated PC) points to the next byte in memory to be used by the CPU. This can point to an opcode at the start of every instruction execution, or an addressing mode or the bytes in a value (if the instruction requires either).
+
 ## Addressing Modes
 The SIN VM supports the following addressing modes:
 
