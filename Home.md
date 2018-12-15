@@ -16,7 +16,7 @@ SIN is a C-style language, deriving its features from C, C++, and Python, includ
 
 ## Interpreted vs Compiled
 
-Using this repo, you may both interpret SIN (using a program that executes each statement individually) or compile it into machine language for a virtual machine (more how like Java operates).
+Using this repo, you may both interpret SIN (using a program that executes each statement individually) or compile it into machine language for a virtual machine (more how like Java operates). Purely interpreted SIN does not support all the features that SIN compiled for the VM does, such as inline assembly.
 
 # The Interpreter
 
