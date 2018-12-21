@@ -1,9 +1,18 @@
-Compiled SIN comes in a few different file formats, each used for a different purpose. Compiled SIN files are all produced by a combination of the compiler, assembler, and linker from `.sin`, `.sina`, and `.sinc` file formats.
+Compiled SIN is a generic term referring to any of the SIN file formats that are not `.sin`; all of these formats can be created from a single (or multiple) `.sin` files, and each serve a specific purpose, and are all important in the compilation/execution process.
 
 # Formats
 
+There are 3 formats that fall under the term "Compiled SIN":
+1. SIN ASM (`.sina`) files, or files in the SIN VM assembly language
+2. SIN Object files (`.sinc`), files created by the assembler to be passed on to the linker
+3. SIN Executable files (`.sml`), files that are directly executable by the VM, as they are written in its machine language
+
+Note that the assembler can produce `.sml` files, not just `.sinc` files, but such programs must have _absolutely no external dependencies_. If any are found, it will throw exceptions.
+
+Each file format serves a different purpose and is structured differently. Here are descriptions of each of the file formats listed above in more detail.
+
 ## SIN Assembly file (`.sina`)
-SIN Assembly files (`.sina`) are files in the SIN Virtual Machine's assembly language and are produced by the compiler. These can be included in `.sin` and `.sina` files. They are not directly executable, but the assembler can produce `.sinc` and `.sml` files, which are directly executable, from SIN ASM files.
+SIN Assembly files (`.sina`) are files in the SIN Virtual Machine's assembly language and are produced by the compiler. These can be included in `.sin` and `.sina` files. They are not directly executable, but the assembler can produce `.sinc` and `.sml` files, which are directly executable, from SIN ASM files. These contain opcodes, labels, macros, and comments. The compiler will produce all of these things automatically from a `.sin` file.
 
 ## SIN object file (`.sinc`)
 SIN object files are produced by the compiler and assembler to be used with the linker in the creation of a binary executable. They are produced by the assembler and contain the binary program data along with file and program headers containing descriptive information and the file's symbol table. The format allows for file static linking (the formats/programs currently do not support dynamic linking). Because these files retain symbol information, they can be disassembled into their original form, or something close to it (without comments, of course).
