@@ -67,7 +67,9 @@ Bit shifts can be performed on either a memory location or in the A register; th
 
 ## Comparatives
 Compares some register value with some other value; can use any addressing mode except for A-operand addressing. Syntax is:
-`CMPr1 value` - to compare `r1` with a value. The result of the values will set flags in the status register according to whether the register value is equal to, greater than, or less than the supplied value.
+`CMPr1 value` - to compare `r1` with a value. The result of the values will set flags in the status register according to whether the register value is equal to, greater than, or less than the supplied value. For example:
+`CMPA #$1234` will compare the value in A to $1234;
+`CMPB $02C3` will compare the value in B to the value at address $02C3
 
 ## Control Flow Instructions
 The simplest control flow instruction is the unconditional jump:
