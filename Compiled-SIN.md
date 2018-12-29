@@ -7,8 +7,6 @@ There are 3 formats that fall under the term "Compiled SIN":
 2. SIN Object files (`.sinc`), files created by the assembler to be passed on to the linker
 3. SIN Executable files (`.sml`), files that are directly executable by the VM, as they are written in its machine language
 
-Note that the assembler can produce `.sml` files, not just `.sinc` files, but such programs must have _absolutely no external dependencies_. If any are found, it will throw exceptions.
-
 Each file format serves a different purpose and is structured differently. Here are descriptions of each of the file formats listed above in more detail.
 
 ## SIN Assembly file (`.sina`)
