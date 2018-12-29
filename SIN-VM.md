@@ -35,26 +35,26 @@ The program counter (abbreviated PC) points to the next byte in memory to be use
 ## Addressing Modes
 The SIN VM supports the following addressing modes:
 
-### Absolute (`$1234`)
+### Absolute - `$1234`
 Absolute addressing directly addresses a value in memory *where the address supplied is the highest byte in the address*. In 16-bit mode, addressing location `$1234` would retrieve the 16-bit word in memory starting at location `$1234`, and as such would give the bytes at `$1234` and `$1235`.
 
-### X-indexed (`$1234, X`)
+### X-indexed - `$1234, X`
 Takes the address given, adds the contents of register X to it, and accesses that address. For example, if the X register were loaded with the value `$0092`, and we wanted to access location `$2000, X`, it would access `$2092` (`$2000` + `$92` = `$2092`).
 
-### Y-indexed (`$1234, Y`)
+### Y-indexed - `$1234, Y`
 Like X-indexed, except it uses the value in the Y register.
 
-### Immediate (#$1234)
+### Immediate - `#$1234`
 Uses the immediate value supplied. Cannot be used for store instructions, as a value cannot be stored in another value. The pound sign prefixed to the value indicates immediate addressing.
 
-### Indirect X-Indexed (`($1234, X)`)
+### Indirect X-Indexed - `($1234, X)`
 Indirect X-indexed addressing allows for something similar to the use of pointers. First, the VM gets the value at the address starting at the value supplied (in this example, get the value in `$1234` and `$1235`). Then, it goes to the address equal to that value, adds the contents of X to it, and finally returns that value. For example:
 `$1234: $C0`
 `$1235: $40`
 `X: $13`
 `($1234, X)` would first get the results in `$1234` and `$1235` (in 16-bit memory addresing), which is `$C040`. Then, it adds the X address to it, yielding `$C053`. Finally, we access the value starting at memory address `$C053`.
 
-### Indirect Y-Indexed (`($1234, Y)`)
+### Indirect Y-Indexed - `($1234, Y)`
 Same as indirect x-indexed addressing, except it uses the Y register instead of the X register.
 
 # VM Members, Methods, and Use
