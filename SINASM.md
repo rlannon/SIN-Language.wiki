@@ -38,6 +38,7 @@ You can increment and decrement the values in A, X, and Y with instructions:
 
 ### Transfer Instructions
 These allow values to be transferred between A and any other register. The syntax is:
+
 `Tr1r2` - transfer the value of R1 to R2 (e.g., `TASP` (Transfer A to the Stack Pointer) or `TXA` (Transfer X to A))
 
 ### Status Register Instructions
@@ -67,7 +68,9 @@ Bit shifts can be performed on either a memory location or in the A register; th
 
 ## Comparatives
 Compares some register value with some other value; can use any addressing mode except for A-operand addressing. Syntax is:
+
 `CMPr1 value` - to compare `r1` with a value. The result of the values will set flags in the status register according to whether the register value is equal to, greater than, or less than the supplied value. For example:
+
 `CMPA #$1234` will compare the value in A to $1234;
 `CMPB $02C3` will compare the value in B to the value at address $02C3
 
@@ -99,8 +102,10 @@ With `SYSCALL` instructions, the most commonly used register is B, but A, X, and
 
 #### Read Value
 `SYSCALL #$13` will execute a read from the standard input; if there is any ASCII text, it will format everything as a series of ASCII-encoded bytes; if it is only numbers, it will convert the read value into a series of big-endian bytes to represent it. The data will be saved in the buffer whose memory location begins at the value in the B register. For example:
+
 `  LOADB #$02C0`
 `  SYSCALL #$13`
+
 Will read keyboard data and save it into the buffer starting at memory location `$02C0`.
 
 #### Output Value
