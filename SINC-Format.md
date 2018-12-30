@@ -12,13 +12,56 @@ All .sinc files are divided into the following sections:
 ## File Header
 The file header contains information about the type of code contained within the file. Although all .sinc files are used in the SIN VM, the file header contains information such as the word size used by the program and version information. The linker will use this to determine if the files are compatible before linking.
 
-### Byte Information
-Each byte is the byte offset from the start of the program header
-* 0x00 - 0x03  -  `_magic_number` - `'s' 'i' 'n' 'C'`
-* 0x04  -  `_wordsize` - contains the wordsize (in bits) to be used; can be 16, 32, or 64
-* 0x05  -  `_text_end` - endianness of the program data (1 for little, 2 for big)
-* 0x06  -  `_sinc_end` - endianness of the file header information (1 for little, 2 for big)
-** Note that the `BinaryIO` library that is used writes and reads all words larger than 8 bits in little endian format.
-* 0x07  -  `_file_version` - .sinc file version; currently 2
-* 0x08  -  `_sinvm_version` - version of the SIN Virtual Machine
-* 0x09 - 0x0A  -  
+| Byte offset |Name |Description/Value |
+|---|---|---|
+|`0x00 - 0x03` | `_magic_number` | `'s' 'i' 'n' 'C'`  |
+|`0x04` |`_wordsize`   |the wordsize (in bits) to be used; can be 16, 32, or 64   |
+|`0x05` |`_text_end`   |the endianness of the program data (1 = little, 2 = big)   |
+|`0x06` |`_sinc_end` | the endianness of the `.sinc` header data (1 = little, 2 = big) |
+|`0x07` |`_file_version` |`.sinc` file version |
+|`0x08` |`_sinvm_version` | version of the SIN Virtual Machine |
+|`0x09 - 0x0A` |`_text_start` |entry point for the program; base is `0x00` |
+
+**Note:** Although the SIN VM is big endian, the BinaryIO library used to write binary files is little endian; as such, the `.sinc` header data is a different byte order than the actual program itself.
+
+## Program Header
+The program header contains the symbol and relocation tables, as well as other data about the program data itself; this information is used by the linker when constructing the master symbol table, performing lookups on various symbols, and constructing the final `.sml` file.
+
+| Byte Offset | Name | Description/Value |
+|---|---|---|
+| `0x00 - 0x03` | `_prog_size` | The number of bytes in the `.TEXT` section |
+
+### Symbol Table
+The symbol table contains all of the _symbols_ (references to variables, labels, etc.) in the file. Whenever a symbol is encountered, it adds it to the symbol table; if the symbol is defined in the file, it is defined accordingly; if it is a reference to a symbol not included in the file, an entry is added with a marker that tells the linker the symbol is _undefined_, and must be located in another one of the files to be linked. The symbol table is saved so that the symbols can be located at link time. Along with each symbol's name and class is the address where it is defined (relative to the program's start address, which is often defined to be `0x00` in the file); if it is undefined, it is set to `0x00` and updated once the linker finds a definition.
+
+The symbol table has a short header:
+
+| Byte Offset | Name | Description/Value |
+|---|---|---|
+| `0x00 - 0x03` | `_st_size` | Number of elements in the symbol table |
+
+Then, for each entry, the data is organized as follows:
+
+| Byte Offset | Name | Description/Value |
+|---|---|---|
+| `0x00 - 0x01` | `_sy_val` | The value of the symbol; this is the address where the symbol definition is located |
+| `0x02` | `_class` | The symbol's class (1 = defined, 2 = constant, 3 = reserved, 4 = undefined) |
+| `0x03 - 0x04` | `_sn_len` | The length (in bytes) of the symbol's name |
+| `0x05 + ` | `_sy_name` | The name (in ASCII-encoded bytes) of the symbol |
+
+### Relocation Table
+The relocation table contains a list of all of the addresses in the code where a certain symbol is referenced. This allows the linker to find all symbol references and update the code to indicate the proper address of the symbol. All addresses in the relocation table are relative to the program's start address (which is usually `0x00` when the file is written).
+
+The relocation table also as a short header, like the symbol table:
+
+| Byte Offset | Name | Description/Value |
+|---|---|---|
+| `0x00 - 0x03` | `_rt_size` | Number of elements in the relocation table |
+
+Then, for each entry, the data is organized as follows:
+
+| Byte Offset | Name | Description/Value |
+|---|---|---|
+| `0x00 - 0x01` | `_addr` | The address where the symbol is referenced |
+| `0x02 - 0x03` | `_rs_len` | The length (in bytes) of the symbol's name |
+| `0x04 + ` | `_sy_name` | The name (in ASCII-encoded bytes) of the symbol |
