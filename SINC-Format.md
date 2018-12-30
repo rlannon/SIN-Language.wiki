@@ -29,7 +29,7 @@ The program header contains the symbol and relocation tables, as well as other d
 
 | Byte Offset | Name | Description/Value |
 |---|---|---|
-| `0x00 - 0x03` | `_prog_size` | The number of bytes in the `.TEXT` section |
+| `0x00 - 0x03` | `_prog_size` | The number of bytes in the `.text` section |
 
 ### Symbol Table
 The symbol table contains all of the _symbols_ (references to variables, labels, etc.) in the file. Whenever a symbol is encountered, it adds it to the symbol table; if the symbol is defined in the file, it is defined accordingly; if it is a reference to a symbol not included in the file, an entry is added with a marker that tells the linker the symbol is _undefined_, and must be located in another one of the files to be linked. The symbol table is saved so that the symbols can be located at link time. Along with each symbol's name and class is the address where it is defined (relative to the program's start address, which is often defined to be `0x00` in the file); if it is undefined, it is set to `0x00` and updated once the linker finds a definition.
@@ -65,3 +65,27 @@ Then, for each entry, the data is organized as follows:
 | `0x00 - 0x01` | `_addr` | The address where the symbol is referenced |
 | `0x02 - 0x03` | `_rs_len` | The length (in bytes) of the symbol's name |
 | `0x04 + ` | `_sy_name` | The name (in ASCII-encoded bytes) of the symbol |
+
+## `.text` Section
+Immediately following the program header is the `.text` section, which contains the program itself; the assembler produces a list of bytes based on the opcodes, addressing modes, and values within. All addresses from labels and macros are contained within the relocation table, and will be modified at link time. The data within the `.text` section is almost always not directly executable, unless the code uses no macros, symbols, or includes.
+
+The number of bytes to read for the `.text` section can be found in the program header.
+
+## `.data` Section
+The `.data` section contains a table with all of the constants defined in the program using the `db` assembler directive. It is formatted in a similar manner as the symbol and relocation tables.
+
+| Byte Offset | Name | Description/Value |
+|---|---|---|
+| `0x00 - 0x03` | `_ds_size` | Number of constant definitions in the table |
+
+Then, for each entry, the data is organized as follows:
+
+| Byte Offset | Name | Description/Value |
+|---|---|---|
+| `0x00 - 0x01` | `_data_len` | The length (in bytes) of the constant |
+| `0x02 - 0x03` | `_sy_len` | The length (in bytes) of the symbol's name |
+| `0x04 + ` | `_sy_name` | The name (in ASCII-encoded bytes) of the symbol |
+| `0x04 + _sy_name + ` | `_data` | The bytes of the constant data |
+
+## `.bss` Section
+Currently, the `.bss` section is unused.
