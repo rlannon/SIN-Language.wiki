@@ -1,0 +1,1 @@
+The class `SinObjectFile` serves as an object to contain all of the information from a `.sinc` file. It is the implementation of the [SINC file format](SINC-Format) and is used by the [linker](Linker) when writing `.sml` files.
