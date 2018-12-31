@@ -1,4 +1,4 @@
-The SIN parser's purpose is to create an abstract syntax tree (AST) from a string of tokens produced by the [lexer](Lexer). This AST can then be passed to the [interpreter](Interpreter) for direct, statement-by-statement execution, or to the [compiler](Compiler) to compile to [SIN ASM](SIN-ASM) and create a standalone executable for the [SIN Virtual Machine](SIN-VM).
+The SIN parser's purpose is to create an abstract syntax tree (AST) from a string of tokens produced by the [lexer](Lexer). This AST can then be passed to the [interpreter](Interpreter) for direct, statement-by-statement execution, or to the [compiler](Compiler) to compile to [SINASM](SINASM) and create a standalone executable for the [SIN Virtual Machine](SIN-VM).
 
 Note that both the lexer and parser were hand-coded; although parser generators such as Bison exist, because SIN's propose is to serve as more of an educational exercise than a high-functioning programming language and toolchain, I decided writing these tools myself was the way to go.
 
