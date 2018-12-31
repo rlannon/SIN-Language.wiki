@@ -2,6 +2,8 @@ The linker takes a group of [Sin Object Files](SinObjectFile) and creates a sing
 
 # Using the Linker
 
-## Algorithms
+## Overview
 
 ## Class Members
+
+## Algorithms
