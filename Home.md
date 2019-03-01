@@ -1,4 +1,4 @@
-Welcome to the SIN-Language wiki! This will serve as a reference both to the SIN language and to the code for its interpreter. "Sin" means "without" in Spanish; it is so named because if someone asked you about how useful it is, you would answer that it is without any real utility or purpose.
+Welcome to the SIN-Language wiki! This will serve as a reference both to the SIN language and as documentation for the code in this repository. "Sin" means "without" in Spanish; it is so named because if someone asked you about how useful it is, you would answer that it is without any real utility or purpose. It is not meant to be a particularly efficient or beautiful language because in reality, its express purpose is educational; the point of the project is to learn how parsers, compilers, assemblers, virtual machines, linkers, etc. work firsthand.
 
 # The Language
 
@@ -11,12 +11,11 @@ SIN is a C-style language, deriving its features from C, C++, and Python, includ
 * Use of keywords
 * Pointers
 * * Multiple-reference pointers, which allow for somewhat of a generic type
-* `raw` data type, allowing for functionality similar to C++'s `reinterpret_cast` as well as an easy way to manipulate binary data
-* Inline assembly (if using the compiler for the SIN interpreter)
+* Inline assembly (if using the compiler for the SIN Virtual Machine)
 
 ## Interpreted vs Compiled
 
-Using this repo, you may both interpret SIN (using a program that executes each statement individually) or compile it into machine language for a virtual machine (more how like Java operates). Purely interpreted SIN does not support all the features that SIN compiled for the VM does, such as inline assembly.
+Using this repository, you may both interpret SIN (using a program that executes each statement individually) or compile it into machine language for a virtual machine (more how like Java operates). Purely interpreted SIN does not support all the features that SIN compiled for the VM does, such as inline assembly.
 
 # The Interpreter
 
@@ -31,10 +30,9 @@ Each of these will be evaluated in their own wiki pages.
 
 The compiler is still a work in progress, but uses the [SINVM class](SINVM), which implements a virtual machine that can run SIN Bytecode / compiled SIN. The VM can either run using [.sina](SINASM) files or [.sinc/.sml](Compiled-SIN) files.
 
-The compiler works in 6 stages:
-1. Like in Interpreted SIN, the `Lexer` creates a list of lexemes from an ASCII-encoded `.sin` file.
-2. The `Parser` then constructs an AST based on the lexemes present.
-3. The [`Compiler`](Compiler) then creates an assembly language file based on the AST produced by the parser.
-4. The [`Assembler`](Assembler) converts the assembly instructions into an object file.
-5. The [`Linker`](Linker) loads a series of object files and creates an executable file.
-6. The executable file is loaded and the program is executed by the [SIN VM](SIN-VM).
+The compiler works in the following manner:
+1. Like in Interpreted SIN, the `Lexer` creates a list of lexemes from an ASCII-encoded `.sin` file, and the `Parser` constructs an AST based on the lexemes present.
+2. The [`Compiler`](Compiler) then creates an assembly language file based on the AST produced by the parser.
+3. The [`Assembler`](Assembler) converts the assembly instructions into an object file.
+4. The [`Linker`](Linker) loads a series of object files and creates an executable file.
+5. The executable file is loaded and the program is executed by the [SIN VM](SIN-VM).
