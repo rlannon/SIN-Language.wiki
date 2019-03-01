@@ -71,3 +71,15 @@ The `raw` type is simply an unformatted piece of binary data; any data may be co
 #### `string`
 
 The `string` type is a series of characters of a length specified by the string allocator word; unlike C-strings, they are not null-terminated. Strings in SIN, unless they are `const`-qualified, are _always_ dynamically-allocated, though the pointer to the string may be allocated either statically or automatically. `string` is unique in that it is a pointer to a location in the heap, but it may not be treated as such. The memory location in the heap referenced by the string is a single word that stores the string length followed by the bytes of the string.
+
+## Secondary Types
+
+### Pointers
+
+Pointers in SIN may point to _any type_, even pointers. Using double-reference pointers allows for faux-dynamic-typing; you may return a `ptr<ptr>` to a function, and dereferencing that pointer twice could yield data of any type. Pointers must _always_ have a secondary type, indicated in the angle brackets.
+
+### Arrays
+
+Arrays in SIN are of a given size (i.e. number of elements) and are homogeneous; both of these elements are indicated in the angle brackets.
+
+_Note: arrays are currently not supported in the SIN VM, but will be in the future._
