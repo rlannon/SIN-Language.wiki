@@ -8,10 +8,7 @@ SIN is a C-style language, deriving its features from C, C++, and Python, includ
 * Imperative, procedural language
 * No main function (like Python)
 * Type safety (like C/C++) _without_ implicit conversions
-* Use of keywords
 * Pointers
-* * Multiple-reference pointers, which allow for somewhat of a generic type
-* Inline assembly (if using the compiler for the SIN Virtual Machine)
 
 ## Interpreted vs Compiled
 
