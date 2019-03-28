@@ -76,10 +76,16 @@ The `string` type is a series of characters of a length specified by the string 
 
 ### Pointers
 
-Pointers in SIN may point to _any type_, even pointers. Using double-reference pointers allows for faux-dynamic-typing; you may return a `ptr<ptr>` to a function, and dereferencing that pointer twice could yield data of any type. Pointers must _always_ have a secondary type, indicated in the angle brackets.
+Pointers in SIN may point to _any type_, even pointers. Using double-reference pointers allows for faux-dynamic-typing; you may return a `ptr<ptr>` to a function, and dereferencing that pointer twice could yield data of any type. Pointers must always have a secondary type, indicated in the angle brackets. When pointers _are_ the secondary type, they do not use the angle brackets to indicate a "tertiary type". While double pointers are allowed in SIN, they are not particularly useful, as the compiler will not keep track of the pointer references and will throw errors if they are doubly-dereferenced in an assignment because the types will not match. For example, the following code will create a compiler error:
+`alloc int i;`
+`alloc ptr<int> p: $i;`
+`alloc ptr<ptr> p2: $p;`
+`let **p2 = 30;` <-- throws an error here; cannot match 'ptr' and 'int'
+
+In this example, even though `**p2` will be a `int`, the compiler does not know that--it just sees a `ptr`--and so it will generate an error, because `ptr` and `int` are not compatible.
 
 ### Arrays
 
-Arrays in SIN are of a given size (i.e. number of elements) and are homogeneous; both of these elements are indicated in the angle brackets.
+Arrays in SIN are of a given size (i.e. number of elements) and are homogeneous; both of these elements are indicated in the angle brackets. For example, if you have an array `myArray` which can contain 10 integers, you would allocate it like so:
 
-_Note: arrays are currently not supported in the SIN VM, but will be in the future._
+`alloc array<10, int> myArray;`
