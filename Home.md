@@ -1,4 +1,4 @@
-Welcome to the SIN-Language wiki! This will serve as a reference both to the SIN language and as documentation for the code in this repository. "Sin" means "without" in Spanish; it is so named because if someone asked you about how useful it is, you would answer that it is without any real utility or purpose. It is not meant to be a particularly efficient or beautiful language because in reality, its express purpose is educational; the point of the project is to learn how parsers, compilers, assemblers, virtual machines, linkers, etc. work firsthand.
+Welcome to the SIN-Language wiki! This will serve as a reference both to the SIN language and as documentation for the code in this repository. "Sin" means "without" in Spanish; it is so named because if someone asked you about the language, you would reply that it is without any real utility or purpose. It is not meant to be a particularly efficient or beautiful language because in reality, its express purpose is educational; the point of the project is to learn how parsers, compilers, assemblers, virtual machines, linkers, etc. work firsthand.
 
 # The Language
 
