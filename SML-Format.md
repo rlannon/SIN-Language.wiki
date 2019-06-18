@@ -2,8 +2,9 @@ The SIN Executable / SIN Machine Language (`.sml`) format is used for executable
 
 The header is formatted as follows:
 
-|Byte Offset|Name|Description/Value|
+|Offset|Name|Description/Value|
 |---|---|---|
 |`0x00`|`_wordsize`|The word size of the program (in bits)|
+|`0x01 - 0x04`|`_prg_size`|The number of bytes in the program|
 
 Following the header is the binary data.
