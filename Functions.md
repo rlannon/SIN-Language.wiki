@@ -62,5 +62,5 @@ When calling a function, its arguments must be specified. This is the same as in
 Like C and Python, it is possible for a function to have _default arguments_. Default arguments must come after all others, and may only be followed by other default arguments (lest you get a compiler error). These arguments will be supplied to the appropriate variables _in the order they are supplied_; unlike Python, you may not specify which default parameter you are using by its name. The syntax for a default parameter is more or less equivalent to C/Python, wherein you have an initial value in the definition of the formal parameter:
 
 * `def int some_function(alloc int my_arg: 0) { ... }` - this will make the argument `my_arg` a default argument, initialized with a value of 0 if no argument is supplied in the call. For example:
-** `@some_function()` will result in `my_arg = 0`, while
-** `@some_function(10)` will result in `my_arg = 10`
+    * `@some_function()` will result in `my_arg = 0`, while
+    * `@some_function(10)` will result in `my_arg = 10`
