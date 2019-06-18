@@ -76,10 +76,10 @@ This function will continue to skip through characters in the file so long as th
 `read_while(&is_whitespace)`
 will continue to skip characters so long as `is_whitespace` returns `true` (so it will skip all spaces, tabs, and newline characters).
 
-### `tuple<string, string> read_next()`
+### `lexeme read_next()`
 The function will first use the `read_while` function to ignore any whitespace; upon hitting a non-whitespace character (anything but the space, the tab, and the newline characters), it will use `peek()` to see what that character is. Provided it isn't `EOF` (in which case it will exit), it will make a decision about what to do based on what the character is.
 
-If the next character is "#", it signals to the Lexer to skip everything after it *through the next newline character (\n)*. As long as it continues to read commented lines, it will skip over them.
+If the next character is "/", the Lexer will peek ahead to the next character to determine whether the slash is part of a comment indication (comments begin with `//`, like in C/C++), or a division operator. If it is a comment, it will skip the rest of the line (reading until a `\n` character is hit).
 
 If the character read is a digit, the Lexer will use `regex_search` to see if there is a decimal point in the string of numbers following the first one. If there is, the type will be `float`; else, it will be `int`.
 
