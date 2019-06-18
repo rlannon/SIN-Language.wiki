@@ -10,7 +10,7 @@ Functions are defined using the `def` keyword, followed by the function type (ei
 
 ## Value-Returning Functions
 
-Value-returning functions in SIN are _expressions_, and so they cannot stand alone. As long as they return an appropriate type, they may be used as part of any expression or statement where an expression is appropriate.
+Value-returning functions in SIN are _expressions_, and so they should not stand alone. As long as they return an appropriate type, they may be used as part of any expression or statement where an expression is appropriate. However, the parser does not check to see whether a standalone function call returns a value other than `void`, and so it is syntactically correct. As such, an error will not be generated, but the value returned may be overwritten in the instruction following the return.
 
 ### Syntax
 
@@ -43,7 +43,7 @@ Since void functions are standalone functions, they are considered statements an
 
 # Function Parameters / Arguments
 
-Function arguments are always passed by value and never by reference. The only case where this is not quite true is when pointers are passed to functions, in which case the function may behave as if it is a pass by reference.
+Function arguments are always passed by value and never by reference. The only case where this is not quite true is when pointers are passed to functions, in which case the function may behave as if it is a pass by reference, even though the pointer value (i.e. the address to which it points) is copied.
 
 ## Declaration
 
@@ -51,10 +51,16 @@ Declaring a function parameter is simple. Like all other variables, you must use
 * `def int myFunc(alloc int myInt)`: creates a value-returning (int) function that takes one argument, an `int` called "myInt".
 * `def void myFunc(alloc float myFloat)`: creates a void function that takes one argument, a `float` called "myFloat".
 
-Remember that these allocations are made when the function is called and destroyed once it returns to its caller, and all variables within the function use the function's _local variable table_, and may only access variable tables outside its local table if those variables are passed to the function as arguments. In this case, the function will look to the variable table and get the variable's value, make, the assignment, and continue.
+Remember that these allocations are made when the function is called and destroyed once it returns to its caller, and all variables within the function use the function's _local variable table_, and may only access variable tables outside its local table if those variables are passed to the function as arguments, and even then, it will only copy the value of the variable since arguments are not passed by reference.
 
 ## Arguments
 
 When calling a function, its arguments must be specified. This is the same as in C or Python where the variables go in parens after the function's name. For example,
 * `@print("Hello")` calls the `print` function and passes it the string literal `Hello` as an argument,
 * `@myFunc(30)` calls `myFunc` and passes the int literal `30` as an argument.
+
+Like C and Python, it is possible for a function to have _default arguments_. Default arguments must come after all others, and may only be followed by other default arguments (lest you get a compiler error). These arguments will be supplied to the appropriate variables _in the order they are supplied_; unlike Python, you may not specify which default parameter you are using by its name. The syntax for a default parameter is more or less equivalent to C/Python, wherein you have an initial value in the definition of the formal parameter:
+
+* `def int some_function(alloc int my_arg: 0) { ... }` - this will make the argument `my_arg` a default argument, initialized with a value of 0 if no argument is supplied in the call. For example:
+** `@some_function()` will result in `my_arg = 0`, while
+** `@some_function(10)` will result in `my_arg = 10`
