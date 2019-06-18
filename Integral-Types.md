@@ -27,7 +27,7 @@ There are a number of keywords you can use in combination with various types to 
 
 # Individual Type Information
 
-SIN has two "classes" of integral types, primary and secondary. Primary types are those which have no sub-type; for example, an `int` is simply an `int`. Secondary types, on the other hand, always require a sub-type. For example, `ptr` is a secondary type because it always requires a sub-type; you must say `ptr<int>`, not `ptr` (same goes with arrays).
+SIN has two "classes" of integral types, _primary_ and _secondary_. Primary types are those which have no sub-type associated with them; for example, an `int` is simply an integer. Secondary types, on the other hand, always require a sub-type, that is, an additional type that is associated with it. For example, `ptr` is a secondary type because it always requires that you specify to what type the pointer is pointing; you must say `ptr<int>`, indicating that the type pointed to by the pointer is an `int`. The same principle applies to arrays.
 
 ## Primary Types
 
@@ -43,7 +43,7 @@ _Note: currently, the [SIN VM](SIN_VM) does not support use of the `long` or `sh
 
 #### `float`
 
-The `float` type in SIN is used to store decimal numbers, and its size depends on the architecture. If `float` is the only floating-point type supported, _or_ if it is on a 16-bit architecture, it is allowed to be half-precision (16 bits wide); otherwise, it is guaranteed to be single-precision (32 bits). The following additional floating point types may be supported, but are not required:
+The `float` type in SIN is used to store decimal numbers, and its size depends on the architecture. If `float` is the only floating-point type supported _and_ if the target architecture is 16-bit, `float`s are allowed to be half-precision (16 bits wide); otherwise, it must be single-precision (32 bits). The following additional floating point types may be supported, but are not required:
 * `half` - a half-precision floating point number (16 bits)
 * `double` - a double-precision floating point number (64 bits)
 * `triple` - a triple-precision floating point number (128 bits)
@@ -92,3 +92,5 @@ In this example, even though `**p2` will be a `int`, the compiler does not know 
 Arrays in SIN are of a given size (i.e. number of elements) and are homogeneous; both of these elements are indicated in the angle brackets. For example, if you have an array `myArray` which can contain 10 integers, you would allocate it like so:
 
 `alloc array<10, int> myArray;`
+
+Arrays subtypes may *not* include other arrays, but it may contain pointers to them.
