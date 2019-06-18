@@ -13,10 +13,11 @@ All of the mnemonics and their opcodes can be found in `OpcodeConstants.h`. Furt
 The instructions for SIN ASM are divided into a few differet classes:
 
 ## Assembler Directives
-While not technically instructions, these are directives used for the assembler to make life easier for the programmer (and allows for some compiler shortcuts). Currently, the following directives are supported (or their support is in development):
-* `db` - defines a constant; can be a number or ASCII-encoded text. If the assembler can use C++'s `std::stoi` to turn the string into a number, it will; otherwise, it will save the data as ASCII text. Syntax is `db name (data)`.
-* `rs` - reserves a word in memory. This allows for the reservation of variables without needing to know the memory map of the machine. It also helps to avoid memory collisions, as the memory addresses for the macros will be determined at link time.
-* `include` - includes a file which will be added to the program by the linker. Included files can be `.sina`, `.sinc`, or `.bin` files; SIN ASM files will be assembled upon inclusion before being added to the list of object files to link.
+Assembler directives allow a programmer to specify something to the assembler or the [linker](Linker) through things like including data files, reserving static memory, or defining constants. All assembler directives are prefixed with `@`. Possible assembler directives are:
+* `@db` - defines a constant; can be a number or ASCII-encoded text. If the assembler can use C++'s `std::stoi` to turn the string into a number, it will; otherwise, it will save the data as ASCII text. Syntax is `db name (data)`.
+* `@rs` - reserves a word in memory. This allows for the reservation of variables without needing to know the memory map of the machine. It also helps to avoid memory collisions, as the memory addresses for the macros will be determined at link time.
+* `@incasm` - specifies that a SIN assembly or object file is to be included in the program.
+* `@incbin` - includes a binary file, inserting its data wherever the directive is used. This is typically done to include data under a label.
 
 ## General Instructions
 There are two "general" instructions:
