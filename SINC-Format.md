@@ -15,7 +15,7 @@ The file header contains information about the type of code contained within the
 | Byte offset |Name |Description/Value |
 |---|---|---|
 |`0x00 - 0x03` | `_magic_number` | `'s' 'i' 'n' 'C'`  |
-|`0x04` |`_wordsize`   |the wordsize (in bits) to be used; can be 16, 32, or 64   |
+|`0x04` |`_wordsize`   |the wordsize (in bits) to be used; can be 16, 32, or 64, though the SINVM currently only supports 16-bit mode   |
 |`0x05` |`_text_end`   |the endianness of the program data (1 = little, 2 = big)   |
 |`0x06` |`_sinc_end` | the endianness of the `.sinc` header data (1 = little, 2 = big) |
 |`0x07` |`_file_version` |`.sinc` file version |
