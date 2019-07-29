@@ -13,7 +13,7 @@ SIN is a C-style language, deriving its features from C, C++, and Python, includ
 
 # The Toolchain
 
-The toolchain is still a work in progress, but uses the [SINVM class](SINVM), which implements a virtual machine that can run SIN Machine Language files.
+The toolchain is still a work in progress, but uses the [SINVM class](SINVM), which implements a virtual machine that can run SIN Machine Language files. It does not currently support any other architectures, though support for x86 is planned.
 
 1. The [`Lexer`](Lexer) creates a list of lexemes from an ASCII-encoded `.sin` file, and the [`Parser`](Parser) constructs an AST based on the lexemes present.
 2. The [`Compiler`](Compiler) then creates an assembly language file based on the AST produced by the parser.
