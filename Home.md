@@ -7,7 +7,8 @@ Welcome to the SIN-Language wiki! This will serve as a reference both to the SIN
 SIN is a C-style language, deriving its features from C, C++, and Python, including inspirations from assembly language. Here are a few of the features of the language, _not all of which have been implemented_:
 * Imperative, procedural language
 * No main function (like Python)
-* Type safety (like C/C++) _without_ implicit conversions, with the exception of conversion to the `bool` type
+* Type safety (like C/C++)
+* No implicit type conversions
 * Pointers
 
 # The Toolchain
