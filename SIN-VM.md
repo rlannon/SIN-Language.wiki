@@ -4,11 +4,11 @@ The SINVM class implements the virtual machine used by the SIN language to execu
 The SIN VM is a register-based virtual machine based on the [MOS 6502](https://en.wikipedia.org/wiki/MOS_Technology_6502) in both design and assembly syntax. An understanding of its inner workings is necessary in order to understand how the [SIN Compiler](Compiler) program works as well as how the generated code is executed.
 
 ## Word Size and Endianness
-The word size of the SIN VM can be set to 16, 32, or 64 bits at initialization. However, currently, the program does not support addressing of more than 2^16 addresses and uses `int` for all registers, meaning that currently, only 16-bit mode is supported. However, the ability to save 64 bit data into memory is supported.
+The ultimate goal is to allow the VM's word size to be set to 16, 32, or 64 bits at its initialization. However, the program does not currently support addressing of more than 2^16 addresses and uses `uint16_t` for all registers, meaning that only 16-bit mode is supported. Allowing 32- or 64-bit VM modes would necessitate more processor registers, but would also require that 16-bit programs be executable in such modes.
 All memory is big-endian.
 
 ## Registers
-The SIN VM has 7 registers, consisting of 4 general registers, the STATUS register, the stack pointer, and the program counter.
+The SIN VM has 8 registers, consisting of 4 general registers, the processor status register, the stack pointer, the call stack pointer, and the program counter.
 
 ### General registers
 All general registers are capable of loading values (in at least 6 addressing modes), storing values in memory (in at least 5 addressing modes), using increment/decrement instructions to alter the value stored in them _(with the exception of the B register)_, comparing their values to another value (using at least 6 addressing modes), and transfering their values to/from the accumulator (note that the accumulator cannot transfer a value to itself).
@@ -17,7 +17,7 @@ All general registers are capable of loading values (in at least 6 addressing mo
 The A register/Accumulator is the only register in the VM capable of interacting with the ALU. Addition and subtraction can be performed using the A register (with some other value; can use any addressing mode) as well as AND, OR, XOR, and bitshifting. The A register is the only one on which bitshifting can be done directly; this instruction is capable of taking the special value `A` (in addition to the various memory addressing modes).
 
 #### B
-The B register is most often used for the `SYSCALL` instruction, as it is used as a pointer for the address to be used (when one is necessary). It is the only register not capable of making use of the increment and decrement instructions.
+The B register may be used as an argument for arithmetic instructions like `ADDCA` and `SUBCA`, but no `ADDCB` or `SUBCB` instructions currently exist.
 
 #### X & Y
 The X and Y registers are index registers allowing for memory address indexing, both direct and indirect.
@@ -28,6 +28,9 @@ The STATUS register contains a number of flags to indicate the state of the proc
 
 #### SP
 The stack pointer (abbreviated SP) points to the next byte to which information will be written in the VM's stack. Whenever something is pushed to the stack, it is incremented; whenever something is popped, it is decremented. If the program attempts to increment or decrement the SP beyond its set limits, it results in an overflow/underflow (depending on the direction). The SIN VM's stack is _descending_, not _ascending_.
+
+#### CALLSP
+The call stack pointer (abbreviated CALLSP or CSP) is functionally the same as the SP, except that it points to the VM's call stack, not its general-purpose stack. The call stack is more protected than the general-purpose stack; it may only be modified by a handful of specific instructions, and any reads or writes to this area of memory outside of those instructions will generate a `SINSIGSEGV`.
 
 #### PC
 The program counter (abbreviated PC) points to the next byte in memory to be used by the CPU. This can point to an opcode at the start of every instruction execution, or an addressing mode or the bytes in a value (if the instruction requires either).
@@ -57,27 +60,32 @@ Indirect X-indexed addressing allows for something similar to the use of pointer
 ### Indirect Y-Indexed - `($1234, Y)`
 Same as indirect x-indexed addressing, except it uses the Y register instead of the X register.
 
-# VM Members, Methods, and Use
+# Processor Signals
+The SINVM may generate a handful of processor signals when it is executing programs. Some of these signals, such as `SINSIGFPE`, may be caught by a specially-designated handler function so that the error may be resolved; others, like `SINSIGSEGV`, may not be caught and will always result in program termination.
 
-## Constructor
-The constructor for an instance of SINVM requires either a SIN bytecode/compiled SIN file (`.sinc` file) or an `Assembler` object. If a `.sinc` file is given, the instructions within will be loaded into the object's memory table, and the start address set accordingly. If an Assembler object is given, it will use the opcodes produced by the assembler and load those into memory, and set the start address accordingly.
+## The Signal Process
+Signals are generated by the processor when something goes wrong--stack overflows, arithmetic errors, illegal instructions, bad SYSCALL arguments, etc.. When a signal is generated, the address of the offending instruction is pushed to the call stack such that the program may attempt to execute that instruction again if the signal is handled properly. The system then looks to its signal handling vector beginning at memory address `0xF000`. These vectors will be null pointers if there is no handler, but will be initialized to the appropriate error handling routine if one is found. If the reference is a null pointer, the system will exit; else, it will push all processor registers to the **call stack** using the `PRSR` instruction before jumping to the address indicated by the interrupt vector.
 
-## Entry Function
-The only public function in the SINVM class are `run_program()`, which executes the instructions loaded in memory, starting at the memory addres contained in `size_t program_start_address`. The function loads the opcode at the address of the program counter (note: instructions are only 1 byte) and executes it. After the execution is done, it increments the program counter and repeats, unless a HALT instruction was encountered, in which case it will exit.
+## Signals
+The signals that may be generated by the processor are:
 
-There is one other function in the class right now, which only exists to print the values of various VM elements to the screen in order to asses whether it executed correctly.
+### `SINSIGRESET`
+A processor **reset** signal; resets the system registers and deletes all dynamically-allocated memory. This signal **may not** be trapped.
 
-## Execute Instruction
-The `execute_instruction(int opcode)` method will execute the defined behavior for the given opcode (unless it is invalid, of course). Essentially, the method is one large `switch` statement where each opcode is a different case. Some cases will call other functions, while some are small and simple enough that the code is embedded in this method. Whenever an instruction requires more than just the opcode, the program counter will be incremented according to what is necessary for that instruction. For example, a store instruction will require at least 4 bytes (1 for the opcode, 1 for the addressing mode, at least 2 for the address), while an increment instruction only requires 1 (the opcode).
+### `SINSIGFPE`
+A **f**loating **p**oint **e**rror. This signal is generated for errors encountered in various arithmetical and logical instructions, and are not limited to the floating point. This signal may be trapped.
 
-## Loading Values
-There are three different functions for loading values, each serving a very different purpose.
+### `SINSIGSYS`
+A **sys**call error signal; generated when an invalid argument is given for a SYSCALL instruction. This signal may be trapped.
 
-### `int get_data_of_wordsize()`
-This method is used in retrieving the value supplied for an instruction. For example, the instruction `LOADA #$0123` would utilize this function in order to retrieve the immediate value after reading the addressing mode for the function. This function is to be used *after* incrementing the program counter to point to the first byte of the value. After that, it will increment itself as is necessary. It reads the appropriate amount of values based on the VM's `_WORDSIZE` member, and loads the appropriate amount of bytes, returning them as an integer.
+### `SINSIGILL`
+An **ill**egal instruction signal; generated when the processor encounters either an invalid opcode or an invalid addressing mode. This signal may be trapped.
 
-### `int get_data_from_memory(int address)`
-This method will retrieve the data starting at a given byte in memory and return it as an integer. It does not rely on the program counter and does not take the addressing mode into consideration. It constructs the value in memory by reading a value, adding it to the value to return, and shifting the value to return left 8 bits. It does this once for every byte in the word size _minus one_; on the last time, it adds the byte in memory without shifting any bits, as shifting bits the last time would result in a least significant byte of 0, which we don't want.
+### `SINSIGSTKFLT`
+A **st**ac**k** **f**au**lt**; generated with stack over- and underflows. This signal may be trapped.
 
-### `void execute_load(int* reg_target)`
-This method executes a load instruction, storing the value at the integer pointed to `reg_target`. Note this will be updated to return an integer instead of using a pointer. This method requires the program counter as it takes the addressing mode into consideration. However, it uses `get_data_from_memory` to ultimately fetch the data it needs, if it is not loading an address with an immediate value.
+### `SINSIGSEGV`
+A **seg**mentation **v**iolation. This signal is generated whenever an instruction attempts to access certain areas of memory. Dereferencing null pointers or attempting to directly access the call stack will cause a segmentation violation. This signal **may not** be trapped.
+
+### `SINSIGKILL`
+A **kill** signal; terminates the process and shuts down the VM. This signal **may not** be trapped.
