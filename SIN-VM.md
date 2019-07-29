@@ -11,7 +11,7 @@ All memory is big-endian.
 The SIN VM has 8 registers, consisting of 4 general registers, the processor status register, the stack pointer, the call stack pointer, and the program counter.
 
 ### General registers
-All general registers are capable of loading values (in at least 6 addressing modes), storing values in memory (in at least 5 addressing modes), using increment/decrement instructions to alter the value stored in them _(with the exception of the B register)_, comparing their values to another value (using at least 6 addressing modes), and transfering their values to/from the accumulator (note that the accumulator cannot transfer a value to itself).
+All general registers are capable of loading values (in at least 6 addressing modes), storing values in memory (in at least 5 addressing modes), using increment/decrement instructions to alter the value stored in them, comparing their values to another value (using at least 6 addressing modes), and transfering their values to/from one another and the stack pointer. The A and B registers may also transfer values to and from the `STATUS` register.
 
 #### A
 The A register/Accumulator is the only register in the VM capable of interacting with the ALU. Addition and subtraction can be performed using the A register (with some other value; can use any addressing mode) as well as AND, OR, XOR, and bitshifting. The A register is the only one on which bitshifting can be done directly; this instruction is capable of taking the special value `A` (in addition to the various memory addressing modes).
